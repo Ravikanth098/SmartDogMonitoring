@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Smart Dog Monitoring Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- ============================= -->
+    <!-- HEADER -->
+    <!-- ============================= -->
+
+    <header class="top-header">
+
+        <div class="brand">
+
+            <div class="logo">
+                🐕
+            </div>
+
+            <div>
+                <h1>
+                    Smart Dog Monitoring
+                </h1>
+
+                <p>
+                    Real-Time Fog & Edge IoT Dashboard
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="system-status">
+
+            <span class="status-dot"></span>
+
+            <span>
+                SYSTEM ONLINE
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <!-- ============================= -->
+    <!-- MAIN CONTENT -->
+    <!-- ============================= -->
+
+    <main class="main-container">
+
+
+        <!-- ============================= -->
+        <!-- DOG HEALTH STATUS -->
+        <!-- ============================= -->
+
+        <section class="health-banner">
+
+            <div>
+
+                <p class="small-title">
+                    LIVE DOG HEALTH STATUS
+                </p>
+
+                <h2 id="mainHealthStatus">
+                    Monitoring...
+                </h2>
+
+                <p id="healthMessage">
+                    Waiting for sensor data
+                </p>
+
+            </div>
+
+
+            <div class="live-monitor">
+
+                <span class="pulse-dot"></span>
+
+                LIVE MONITORING
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- SENSOR CARDS -->
+        <!-- ============================= -->
+
+        <section class="sensor-grid">
+
+
+            <!-- Temperature -->
+
+            <div class="sensor-card">
+
+                <div class="card-top">
+
+                    <span class="card-icon">
+                        🌡️
+                    </span>
+
+                    <span class="card-label">
+                        TEMPERATURE
+                    </span>
+
+                </div>
+
+
+                <h2 id="temperature">
+                    -- °C
+                </h2>
+
+
+                <p>
+                    Body Temperature
+                </p>
+
+            </div>
+
+
+
+            <!-- Heart Rate -->
+
+            <div class="sensor-card">
+
+                <div class="card-top">
+
+                    <span class="card-icon">
+                        ❤️
+                    </span>
+
+                    <span class="card-label">
+                        HEART RATE
+                    </span>
+
+                </div>
+
+
+                <h2 id="heartRate">
+                    -- BPM
+                </h2>
+
+
+                <p>
+                    Current Heart Rate
+                </p>
+
+            </div>
+
+
+
+            <!-- Activity -->
+
+            <div class="sensor-card">
+
+                <div class="card-top">
+
+                    <span class="card-icon">
+                        🏃
+                    </span>
+
+                    <span class="card-label">
+                        ACTIVITY
+                    </span>
+
+                </div>
+
+
+                <h2 id="activity">
+                    --
+                </h2>
+
+
+                <p>
+                    Current Activity
+                </p>
+
+            </div>
+
+
+
+            <!-- Alert -->
+
+            <div
+                class="sensor-card"
+                id="alertCard"
+            >
+
+                <div class="card-top">
+
+                    <span class="card-icon">
+                        ⚠️
+                    </span>
+
+                    <span class="card-label">
+                        HEALTH ALERT
+                    </span>
+
+                </div>
+
+
+                <h2 id="alert">
+                    --
+                </h2>
+
+
+                <p>
+                    Fog Node Analysis
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- CHARTS -->
+        <!-- ============================= -->
+
+        <section class="charts-grid">
+
+
+            <!-- Temperature Chart -->
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+
+                    <div>
+
+                        <h3>
+                            Temperature History
+                        </h3>
+
+                        <p>
+                            Latest sensor readings
+                        </p>
+
+                    </div>
+
+                    <span class="live-badge">
+                        LIVE
+                    </span>
+
+                </div>
+
+
+                <div class="chart-wrapper">
+
+                    <canvas
+                        id="temperatureChart"
+                    ></canvas>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Heart Rate Chart -->
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+
+                    <div>
+
+                        <h3>
+                            Heart Rate History
+                        </h3>
+
+                        <p>
+                            Latest sensor readings
+                        </p>
+
+                    </div>
+
+                    <span class="live-badge">
+                        LIVE
+                    </span>
+
+                </div>
+
+
+                <div class="chart-wrapper">
+
+                    <canvas
+                        id="heartRateChart"
+                    ></canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- INFORMATION CARDS -->
+        <!-- ============================= -->
+
+        <section class="info-grid">
+
+
+            <!-- GPS -->
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    📍
+                </div>
+
+                <div>
+
+                    <p class="info-label">
+                        GPS LOCATION
+                    </p>
+
+                    <h3 id="gps">
+                        Waiting for location...
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Last Updated -->
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    🕐
+                </div>
+
+                <div>
+
+                    <p class="info-label">
+                        LAST UPDATED
+                    </p>
+
+                    <h3 id="timestamp">
+                        Waiting for data...
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- ARCHITECTURE STATUS -->
+        <!-- ============================= -->
+
+        <section class="architecture-card">
+
+            <div class="section-title">
+
+                <div>
+
+                    <h2>
+                        System Architecture
+                    </h2>
+
+                    <p>
+                        Real-time IoT data processing pipeline
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="architecture-flow">
+
+
+                <div class="architecture-node">
+
+                    <div class="node-icon">
+                        📡
+                    </div>
+
+                    <h3>
+                        Sensors
+                    </h3>
+
+                    <p>
+                        Generating Data
+                    </p>
+
+                    <span class="online">
+                        ● ACTIVE
+                    </span>
+
+                </div>
+
+
+                <div class="arrow">
+                    →
+                </div>
+
+
+                <div class="architecture-node">
+
+                    <div class="node-icon">
+                        💻
+                    </div>
+
+                    <h3>
+                        Edge
+                    </h3>
+
+                    <p>
+                        Data Reception
+                    </p>
+
+                    <span class="online">
+                        ● ONLINE
+                    </span>
+
+                </div>
+
+
+                <div class="arrow">
+                    →
+                </div>
+
+
+                <div class="architecture-node">
+
+                    <div class="node-icon">
+                        ⚡
+                    </div>
+
+                    <h3>
+                        Fog
+                    </h3>
+
+                    <p>
+                        Local Processing
+                    </p>
+
+                    <span class="online">
+                        ● ONLINE
+                    </span>
+
+                </div>
+
+
+                <div class="arrow">
+                    →
+                </div>
+
+
+                <div class="architecture-node">
+
+                    <div class="node-icon">
+                        ☁️
+                    </div>
+
+                    <h3>
+                        AWS Cloud
+                    </h3>
+
+                    <p>
+                        API + Lambda
+                    </p>
+
+                    <span
+                        class="online"
+                        id="cloudStatus"
+                    >
+                        ● CONNECTED
+                    </span>
+
+                </div>
+
+
+                <div class="arrow">
+                    →
+                </div>
+
+
+                <div class="architecture-node">
+
+                    <div class="node-icon">
+                        🗄️
+                    </div>
+
+                    <h3>
+                        DynamoDB
+                    </h3>
+
+                    <p>
+                        Data Storage
+                    </p>
+
+                    <span class="online">
+                        ● ACTIVE
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ============================= -->
+    <!-- FOOTER -->
+    <!-- ============================= -->
+
+    <footer>
+
+        <div>
+
+            🐕 Smart Dog Monitoring System
+
+        </div>
+
+
+        <div>
+
+            Fog & Edge Computing |
+            AWS Cloud
+
+        </div>
+
+    </footer>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
